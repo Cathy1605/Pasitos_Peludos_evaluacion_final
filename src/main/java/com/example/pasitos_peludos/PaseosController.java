@@ -221,7 +221,6 @@ public class PaseosController {
                 || dpFecha.getValue() == null
                 || txtHora.getText().isBlank()
                 || txtDuracion.getText().isBlank()
-                || txtPrecio.getText().isBlank()
                 || cmbTipoPaseo.getValue() == null
                 || cmbEstado.getValue() == null) {
 
@@ -240,8 +239,25 @@ public class PaseosController {
             int duracion = Integer.parseInt(
                     txtDuracion.getText().trim());
 
-            BigDecimal precio = new BigDecimal(
-                    txtPrecio.getText().trim());
+
+            ServicioPaseo servicio;
+
+            if ("Individual".equals(cmbTipoPaseo.getValue())) {
+                servicio = new PaseoIndividual(duracion);
+            } else if ("Grupal".equals(cmbTipoPaseo.getValue())) {
+                servicio = new PaseoGrupal(duracion);
+            } else {
+                mostrarMensaje("Seleccione el tipo de paseo.");
+                return null;
+            }
+
+            BigDecimal precio = servicio.calcularPrecio();
+
+            if (chkDescuento.isSelected()) {
+                Descontable descuento = new DescuentoPaseo();
+                precio = descuento.aplicarDescuento(precio);
+            }
+
 
             if (duracion <= 0 || precio.signum() <= 0) {
 

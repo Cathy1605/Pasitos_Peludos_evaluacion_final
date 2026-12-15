@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.pasitos_peludos.PaseosController"
+            prefWidth="1000" prefHeight="780"
+            style="-fx-background-color: #F5F7F2;">
+
+    <!-- Encabezado -->
+    <top>
+        <VBox spacing="8"
+              style="-fx-background-color: #244D43;">
+
+            <padding>
+                <Insets top="25" right="20"
+                        bottom="25" left="20"/>
+            </padding>
+
+            <Label text="Gestión de paseos"
+                   style="-fx-font-size: 28px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Registro y administración de paseos de mascotas"
+                   style="-fx-text-fill: white;"/>
+
+        </VBox>
+    </top>
+
+    <!-- Contenido principal -->
+    <center>
+        <VBox spacing="15">
+
+            <padding>
+                <Insets top="25" right="25"
+                        bottom="15" left="25"/>
+            </padding>
+
+            <Label text="Datos del paseo"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #244D43;"/>
+
+            <!-- Formulario -->
+            <GridPane hgap="15" vgap="12">
+
+                <Label text="Mascota:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="cmbMascota"
+                          promptText="Seleccione mascota"
+                          prefWidth="350"
+                          GridPane.rowIndex="0"
+                          GridPane.columnIndex="1"/>
+
+                <Label text="Paseador:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="cmbPaseador"
+                          promptText="Seleccione paseador"
+                          prefWidth="350"
+                          GridPane.rowIndex="1"
+                          GridPane.columnIndex="1"/>
+
+                <Label text="Fecha:"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <DatePicker fx:id="dpFecha"
+                            prefWidth="350"
+                            GridPane.rowIndex="2"
+                            GridPane.columnIndex="1"/>
+
+                <Label text="Hora:"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtHora"
+                           promptText="Ejemplo: 10:00"
+                           prefWidth="350"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Duración (minutos):"
+                       GridPane.rowIndex="4"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtDuracion"
+                           promptText="Ejemplo: 60"
+                           prefWidth="350"
+                           GridPane.rowIndex="4"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Precio ($):"
+                       GridPane.rowIndex="5"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtPrecio"
+                           promptText="Ejemplo: 8000"
+                           prefWidth="350"
+                           GridPane.rowIndex="5"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Estado:"
+                       GridPane.rowIndex="6"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="cmbEstado"
+                          promptText="Seleccione estado"
+                          prefWidth="350"
+                          GridPane.rowIndex="6"
+                          GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <!-- Botones CRUD -->
+            <HBox spacing="15">
+
+                <Button text="Registrar"
+                        onAction="#registrar"
+                        prefWidth="130"
+                        style="-fx-background-color: #244D43;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Actualizar"
+                        onAction="#actualizar"
+                        prefWidth="130"
+                        style="-fx-background-color: #407DA0;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Eliminar"
+                        onAction="#eliminar"
+                        prefWidth="130"
+                        style="-fx-background-color: #B94A48;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Limpiar"
+                        onAction="#limpiar"
+                        prefWidth="130"
+                        style="-fx-background-color: #777777;
+                               -fx-text-fill: white;"/>
+
+            </HBox>
+
+            <Separator/>
+
+            <Label text="Listado de paseos"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #244D43;"/>
+
+            <!-- Tabla de paseos -->
+            <TableView fx:id="tablaPaseos"
+                       prefHeight="200"
+                       VBox.vgrow="ALWAYS">
+
+                <columns>
+
+                    <TableColumn fx:id="colId"
+                                 text="ID"
+                                 prefWidth="50"/>
+
+                    <TableColumn fx:id="colMascota"
+                                 text="Mascota"
+                                 prefWidth="130"/>
+
+                    <TableColumn fx:id="colPaseador"
+                                 text="Paseador"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="colFechaHora"
+                                 text="Fecha y hora"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="colDuracion"
+                                 text="Duración"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="colPrecio"
+                                 text="Precio"
+                                 prefWidth="120"/>
+
+                    <TableColumn fx:id="colEstado"
+                                 text="Estado"
+                                 prefWidth="160"/>
+
+                </columns>
+
+            </TableView>
+
+            <!-- Botón volver -->
+            <HBox alignment="CENTER_RIGHT">
+
+                <Button text="Volver al menú"
+                        onAction="#volverMenu"
+                        prefWidth="150"
+                        style="-fx-background-color: #244D43;
+                               -fx-text-fill: white;"/>
+
+            </HBox>
+
+        </VBox>
+    </center>
+
+    <!-- Pie de página -->
+    <bottom>
+        <HBox alignment="CENTER"
+              style="-fx-background-color: #244D43;">
+
+            <padding>
+                <Insets top="12" right="12"
+                        bottom="12" left="12"/>
+            </padding>
+
+            <Label text="Pasitos Peludos - Amor y confianza en cada paseo"
+                   style="-fx-text-fill: white;"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

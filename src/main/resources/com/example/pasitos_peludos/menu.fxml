@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.pasitos_peludos.MenuController"
+            prefWidth="900" prefHeight="550"
+            style="-fx-background-color: #F5F7F2;">
+
+    <!-- Encabezado -->
+    <top>
+        <VBox spacing="5"
+              style="-fx-background-color: #244D43;">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Pasitos Peludos"
+                   style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+            <Label text="Sistema de gestión de paseos de mascotas"
+                   style="-fx-font-size: 14px; -fx-text-fill: white;"/>
+        </VBox>
+    </top>
+
+    <!-- Menú lateral -->
+    <left>
+        <VBox spacing="15" prefWidth="200"
+              style="-fx-background-color: #DDEBE3;">
+            <padding>
+                <Insets top="25" right="15" bottom="20" left="15"/>
+            </padding>
+
+            <Button text="Inicio" prefWidth="170" prefHeight="40"
+                    onAction="#abrirInicio"/>
+
+            <Button text="Clientes" prefWidth="170" prefHeight="40"
+                    onAction="#abrirClientes"/>
+
+            <Button text="Mascotas" prefWidth="170" prefHeight="40"
+                    onAction="#abrirMascotas"/>
+
+            <Button text="Paseadores" prefWidth="170" prefHeight="40"
+                    onAction="#abrirPaseadores"/>
+
+            <Button text="Paseos" prefWidth="170" prefHeight="40"
+                    onAction="#abrirPaseos"/>
+
+            <Separator/>
+
+            <Button text="Salir" prefWidth="170" prefHeight="40"
+                    style="-fx-background-color: #B94A48; -fx-text-fill: white;"
+                    onAction="#salir"/>
+        </VBox>
+    </left>
+
+    <!-- Contenido principal -->
+    <center>
+        <VBox alignment="CENTER" spacing="25">
+
+            <Label text="¡Bienvenido a Pasitos Peludos!"
+                   style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #244D43;"/>
+
+            <Label text="Panel de administración"
+                   style="-fx-font-size: 18px;"/>
+
+            <GridPane alignment="CENTER" hgap="20" vgap="20">
+
+                <Button text="Gestionar clientes"
+                        prefWidth="230" prefHeight="100"
+                        GridPane.columnIndex="0"
+                        GridPane.rowIndex="0"
+                        style="-fx-background-color: #FFFFFF; -fx-font-size: 17px;"/>
+
+                <Button text="Gestionar mascotas"
+                        prefWidth="230" prefHeight="100"
+                        GridPane.columnIndex="1"
+                        GridPane.rowIndex="0"
+                        style="-fx-background-color: #FFFFFF; -fx-font-size: 17px;"/>
+
+                <Button text="Gestionar paseadores"
+                        prefWidth="230" prefHeight="100"
+                        GridPane.columnIndex="0"
+                        GridPane.rowIndex="1"
+                        style="-fx-background-color: #FFFFFF; -fx-font-size: 17px;"/>
+
+                <Button text="Gestionar paseos"
+                        prefWidth="230" prefHeight="100"
+                        GridPane.columnIndex="1"
+                        GridPane.rowIndex="1"
+                        style="-fx-background-color: #FFFFFF; -fx-font-size: 17px;"/>
+
+            </GridPane>
+
+        </VBox>
+    </center>
+
+    <!-- Pie de página -->
+    <bottom>
+        <HBox alignment="CENTER" prefHeight="40"
+              style="-fx-background-color: #244D43;">
+            <Label text="Pasitos Peludos - Amor y confianza en cada paseo"
+                   style="-fx-text-fill: white;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

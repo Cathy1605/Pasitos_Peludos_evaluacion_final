@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.pasitos_peludos.PaseadoresController"
+            prefWidth="900" prefHeight="650"
+            style="-fx-background-color: #F5F7F2;">
+
+    <!-- Encabezado -->
+    <top>
+        <VBox spacing="8"
+              style="-fx-background-color: #244D43;">
+
+            <padding>
+                <Insets top="25" right="20"
+                        bottom="25" left="20"/>
+            </padding>
+
+            <Label text="Gestión de paseadores"
+                   style="-fx-font-size: 28px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Registro y administración de paseadores"
+                   style="-fx-text-fill: white;"/>
+
+        </VBox>
+    </top>
+
+    <!-- Contenido principal -->
+    <center>
+        <VBox spacing="15">
+
+            <padding>
+                <Insets top="25" right="25"
+                        bottom="15" left="25"/>
+            </padding>
+
+            <Label text="Datos del paseador"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #244D43;"/>
+
+            <GridPane hgap="15" vgap="12">
+
+                <Label text="Nombre completo:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtNombre"
+                           promptText="Ingrese nombre"
+                           prefWidth="350"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Teléfono:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtTelefono"
+                           promptText="Ingrese teléfono"
+                           prefWidth="350"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Correo electrónico:"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtCorreo"
+                           promptText="Ingrese correo"
+                           prefWidth="350"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Disponibilidad:"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="cmbDisponible"
+                          promptText="Seleccione disponibilidad"
+                          prefWidth="350"
+                          GridPane.rowIndex="3"
+                          GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <!-- Botones conectados al controlador -->
+            <HBox spacing="15">
+
+                <Button text="Registrar"
+                        onAction="#registrar"
+                        prefWidth="130"
+                        style="-fx-background-color: #244D43;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Actualizar"
+                        onAction="#actualizar"
+                        prefWidth="130"
+                        style="-fx-background-color: #407DA0;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Eliminar"
+                        onAction="#eliminar"
+                        prefWidth="130"
+                        style="-fx-background-color: #B94A48;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Limpiar"
+                        onAction="#limpiar"
+                        prefWidth="130"
+                        style="-fx-background-color: #777777;
+                               -fx-text-fill: white;"/>
+
+            </HBox>
+
+            <Separator/>
+
+            <Label text="Listado de paseadores"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #244D43;"/>
+
+            <!-- Tabla de paseadores -->
+            <TableView fx:id="tablaPaseadores"
+                       prefHeight="180"
+                       VBox.vgrow="ALWAYS">
+
+                <columns>
+
+                    <TableColumn fx:id="colId"
+                                 text="ID"
+                                 prefWidth="60"/>
+
+                    <TableColumn fx:id="colNombre"
+                                 text="Nombre"
+                                 prefWidth="200"/>
+
+                    <TableColumn fx:id="colTelefono"
+                                 text="Teléfono"
+                                 prefWidth="140"/>
+
+                    <TableColumn fx:id="colCorreo"
+                                 text="Correo"
+                                 prefWidth="240"/>
+
+                    <TableColumn fx:id="colDisponible"
+                                 text="Disponibilidad"
+                                 prefWidth="180"/>
+
+                </columns>
+
+            </TableView>
+
+            <!-- Botón volver -->
+            <HBox alignment="CENTER_RIGHT">
+
+                <Button text="Volver al menú"
+                        onAction="#volverMenu"
+                        prefWidth="150"
+                        style="-fx-background-color: #244D43;
+                               -fx-text-fill: white;"/>
+
+            </HBox>
+
+        </VBox>
+    </center>
+
+    <!-- Pie de página -->
+    <bottom>
+        <HBox alignment="CENTER"
+              style="-fx-background-color: #244D43;">
+
+            <padding>
+                <Insets top="12" right="12"
+                        bottom="12" left="12"/>
+            </padding>
+
+            <Label text="Pasitos Peludos - Amor y confianza en cada paseo"
+                   style="-fx-text-fill: white;"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

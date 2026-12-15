@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.pasitos_peludos.ClientesController"
+            prefWidth="900" prefHeight="650"
+            style="-fx-background-color: #F5F7F2;">
+
+    <!-- Encabezado -->
+    <top>
+        <VBox spacing="8"
+              style="-fx-background-color: #244D43;">
+
+            <padding>
+                <Insets top="20" right="20"
+                        bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Gestión de clientes"
+                   style="-fx-font-size: 28px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Registro y administración de clientes"
+                   style="-fx-text-fill: white;"/>
+
+        </VBox>
+    </top>
+
+    <!-- Contenido principal -->
+    <center>
+        <VBox spacing="15">
+
+            <padding>
+                <Insets top="25" right="25"
+                        bottom="15" left="25"/>
+            </padding>
+
+            <Label text="Datos del cliente"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #244D43;"/>
+
+            <!-- Formulario -->
+            <GridPane hgap="15" vgap="12">
+
+                <Label text="Nombre completo:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtNombre"
+                           promptText="Ingrese nombre"
+                           prefWidth="350"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Teléfono:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtTelefono"
+                           promptText="Ingrese teléfono"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Correo electrónico:"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtCorreo"
+                           promptText="Ingrese correo"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Dirección:"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtDireccion"
+                           promptText="Ingrese dirección"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <!-- Botones CRUD -->
+            <HBox spacing="15">
+
+                <Button text="Registrar"
+                        prefWidth="130"
+                        prefHeight="35"
+                        onAction="#registrar"
+                        style="-fx-background-color: #244D43;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Actualizar"
+                        prefWidth="130"
+                        prefHeight="35"
+                        onAction="#actualizar"
+                        style="-fx-background-color: #407DA0;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Eliminar"
+                        prefWidth="130"
+                        prefHeight="35"
+                        onAction="#eliminar"
+                        style="-fx-background-color: #B94A48;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Limpiar"
+                        prefWidth="130"
+                        prefHeight="35"
+                        onAction="#limpiar"
+                        style="-fx-background-color: #777777;
+                               -fx-text-fill: white;"/>
+
+            </HBox>
+
+            <Separator/>
+
+            <Label text="Listado de clientes"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #244D43;"/>
+
+            <!-- Tabla de clientes -->
+            <TableView fx:id="tablaClientes"
+                       prefHeight="200"
+                       VBox.vgrow="ALWAYS">
+
+                <columns>
+
+                    <TableColumn fx:id="colId"
+                                 text="ID"
+                                 prefWidth="60"/>
+
+                    <TableColumn fx:id="colNombre"
+                                 text="Nombre"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="colTelefono"
+                                 text="Teléfono"
+                                 prefWidth="130"/>
+
+                    <TableColumn fx:id="colCorreo"
+                                 text="Correo"
+                                 prefWidth="220"/>
+
+                    <TableColumn fx:id="colDireccion"
+                                 text="Dirección"
+                                 prefWidth="240"/>
+
+                </columns>
+
+            </TableView>
+
+            <HBox alignment="CENTER_RIGHT">
+
+                <Button text="Volver al menú"
+                        prefWidth="150"
+                        prefHeight="35"
+                        onAction="#volverMenu"
+                        style="-fx-background-color: #244D43;
+                               -fx-text-fill: white;"/>
+
+            </HBox>
+
+        </VBox>
+    </center>
+
+    <!-- Pie de página -->
+    <bottom>
+        <HBox alignment="CENTER"
+              style="-fx-background-color: #244D43;">
+
+            <padding>
+                <Insets top="12" right="12"
+                        bottom="12" left="12"/>
+            </padding>
+
+            <Label text="Pasitos Peludos - Amor y confianza en cada paseo"
+                   style="-fx-text-fill: white;"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

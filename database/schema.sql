@@ -1,3 +1,9 @@
+
+-- =====================================================
+-- PROYECTO: PASITOS PELUDOS
+-- Base de datos MySQL
+-- =====================================================
+
 CREATE DATABASE IF NOT EXISTS pasitos_peludos;
 
 USE pasitos_peludos;
@@ -19,6 +25,7 @@ CREATE TABLE IF NOT EXISTS mascotas (
     edad INT,
     tamano VARCHAR(20),
     id_cliente INT NOT NULL,
+
     FOREIGN KEY (id_cliente)
     REFERENCES clientes(id_cliente)
     );

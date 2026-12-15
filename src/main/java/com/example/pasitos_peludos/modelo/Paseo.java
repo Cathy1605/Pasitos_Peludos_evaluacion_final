@@ -1,4 +1,3 @@
-
 package com.example.pasitos_peludos.modelo;
 
 import java.time.LocalDateTime;
@@ -12,6 +11,8 @@ public class Paseo {
     private int idPaseador;
     private LocalDateTime fechaHora;
     private int duracion;
+    private String tipoPaseo = "Individual";
+    private boolean descuento = false;
     private BigDecimal precio;
     private String estado = "Pendiente";
 
@@ -19,7 +20,7 @@ public class Paseo {
     public Paseo() {
     }
 
-    // Constructor con parámetros
+    // Constructor original
     public Paseo(int idPaseo, int idMascota,
                  int idPaseador, LocalDateTime fechaHora,
                  int duracion, BigDecimal precio,
@@ -30,6 +31,24 @@ public class Paseo {
         this.idPaseador = idPaseador;
         this.fechaHora = fechaHora;
         this.duracion = duracion;
+        this.precio = precio;
+        this.estado = estado;
+    }
+
+    // Constructor completo
+    public Paseo(int idPaseo, int idMascota,
+                 int idPaseador, LocalDateTime fechaHora,
+                 int duracion, String tipoPaseo,
+                 boolean descuento, BigDecimal precio,
+                 String estado) {
+
+        this.idPaseo = idPaseo;
+        this.idMascota = idMascota;
+        this.idPaseador = idPaseador;
+        this.fechaHora = fechaHora;
+        this.duracion = duracion;
+        this.tipoPaseo = tipoPaseo;
+        this.descuento = descuento;
         this.precio = precio;
         this.estado = estado;
     }
@@ -74,6 +93,22 @@ public class Paseo {
 
     public void setDuracion(int duracion) {
         this.duracion = duracion;
+    }
+
+    public String getTipoPaseo() {
+        return tipoPaseo;
+    }
+
+    public void setTipoPaseo(String tipoPaseo) {
+        this.tipoPaseo = tipoPaseo;
+    }
+
+    public boolean isDescuento() {
+        return descuento;
+    }
+
+    public void setDescuento(boolean descuento) {
+        this.descuento = descuento;
     }
 
     public BigDecimal getPrecio() {

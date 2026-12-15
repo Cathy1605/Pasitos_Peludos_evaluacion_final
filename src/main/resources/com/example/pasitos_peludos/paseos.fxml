@@ -6,7 +6,7 @@
 
 <BorderPane xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.example.pasitos_peludos.PaseosController"
-            prefWidth="1000" prefHeight="780"
+            prefWidth="1000" prefHeight="850"
             style="-fx-background-color: #F5F7F2;">
 
     <!-- Encabezado -->
@@ -32,10 +32,10 @@
 
     <!-- Contenido principal -->
     <center>
-        <VBox spacing="15">
+        <VBox spacing="12">
 
             <padding>
-                <Insets top="25" right="25"
+                <Insets top="20" right="25"
                         bottom="15" left="25"/>
             </padding>
 
@@ -45,7 +45,7 @@
                           -fx-text-fill: #244D43;"/>
 
             <!-- Formulario -->
-            <GridPane hgap="15" vgap="12">
+            <GridPane hgap="15" vgap="10">
 
                 <Label text="Mascota:"
                        GridPane.rowIndex="0"
@@ -86,34 +86,67 @@
                            GridPane.rowIndex="3"
                            GridPane.columnIndex="1"/>
 
-                <Label text="Duración (minutos):"
+                <!-- Tipo de paseo -->
+                <Label text="Tipo de paseo:"
                        GridPane.rowIndex="4"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="cmbTipoPaseo"
+                          promptText="Seleccione tipo de paseo"
+                          prefWidth="350"
+                          GridPane.rowIndex="4"
+                          GridPane.columnIndex="1"/>
+
+                <!-- Duración -->
+                <Label text="Duración (minutos):"
+                       GridPane.rowIndex="5"
                        GridPane.columnIndex="0"/>
 
                 <TextField fx:id="txtDuracion"
                            promptText="Ejemplo: 60"
                            prefWidth="350"
-                           GridPane.rowIndex="4"
-                           GridPane.columnIndex="1"/>
-
-                <Label text="Precio ($):"
-                       GridPane.rowIndex="5"
-                       GridPane.columnIndex="0"/>
-
-                <TextField fx:id="txtPrecio"
-                           promptText="Ejemplo: 8000"
-                           prefWidth="350"
                            GridPane.rowIndex="5"
                            GridPane.columnIndex="1"/>
 
-                <Label text="Estado:"
+                <!-- Descuento -->
+                <Label text="Descuento:"
                        GridPane.rowIndex="6"
+                       GridPane.columnIndex="0"/>
+
+                <CheckBox fx:id="chkDescuento"
+                          text="Aplicar descuento del 10%"
+                          GridPane.rowIndex="6"
+                          GridPane.columnIndex="1"/>
+
+                <!-- Precio -->
+                <Label text="Precio ($):"
+                       GridPane.rowIndex="7"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtPrecio"
+                           promptText="Precio del paseo"
+                           prefWidth="350"
+                           GridPane.rowIndex="7"
+                           GridPane.columnIndex="1"/>
+
+                <Button text="Calcular precio"
+                        onAction="#calcularPrecio"
+                        prefWidth="150"
+                        GridPane.rowIndex="7"
+                        GridPane.columnIndex="2"
+                        style="-fx-background-color: #244D43;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+                <!-- Estado -->
+                <Label text="Estado:"
+                       GridPane.rowIndex="8"
                        GridPane.columnIndex="0"/>
 
                 <ComboBox fx:id="cmbEstado"
                           promptText="Seleccione estado"
                           prefWidth="350"
-                          GridPane.rowIndex="6"
+                          GridPane.rowIndex="8"
                           GridPane.columnIndex="1"/>
 
             </GridPane>
@@ -163,31 +196,39 @@
 
                     <TableColumn fx:id="colId"
                                  text="ID"
-                                 prefWidth="50"/>
+                                 prefWidth="40"/>
 
                     <TableColumn fx:id="colMascota"
                                  text="Mascota"
-                                 prefWidth="130"/>
+                                 prefWidth="100"/>
 
                     <TableColumn fx:id="colPaseador"
                                  text="Paseador"
-                                 prefWidth="180"/>
+                                 prefWidth="140"/>
 
                     <TableColumn fx:id="colFechaHora"
                                  text="Fecha y hora"
-                                 prefWidth="180"/>
+                                 prefWidth="145"/>
+
+                    <TableColumn fx:id="colTipoPaseo"
+                                 text="Tipo de paseo"
+                                 prefWidth="105"/>
 
                     <TableColumn fx:id="colDuracion"
                                  text="Duración"
-                                 prefWidth="100"/>
+                                 prefWidth="80"/>
+
+                    <TableColumn fx:id="colDescuento"
+                                 text="Descuento"
+                                 prefWidth="85"/>
 
                     <TableColumn fx:id="colPrecio"
                                  text="Precio"
-                                 prefWidth="120"/>
+                                 prefWidth="100"/>
 
                     <TableColumn fx:id="colEstado"
                                  text="Estado"
-                                 prefWidth="160"/>
+                                 prefWidth="110"/>
 
                 </columns>
 

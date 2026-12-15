@@ -23,6 +23,12 @@ import java.time.LocalTime;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+import com.example.pasitos_peludos.modelo.ServicioPaseo;
+import com.example.pasitos_peludos.modelo.PaseoIndividual;
+import com.example.pasitos_peludos.modelo.PaseoGrupal;
+import com.example.pasitos_peludos.modelo.Descontable;
+import com.example.pasitos_peludos.modelo.DescuentoPaseo;
+
 public class PaseosController {
 
     @FXML
@@ -44,6 +50,12 @@ public class PaseosController {
     private TextField txtPrecio;
 
     @FXML
+    private ComboBox<String> cmbTipoPaseo;
+
+    @FXML
+    private CheckBox chkDescuento;
+
+    @FXML
     private ComboBox<String> cmbEstado;
 
     @FXML
@@ -51,6 +63,12 @@ public class PaseosController {
 
     @FXML
     private TableColumn<Paseo, Integer> colId;
+
+    @FXML
+    private TableColumn<Paseo, String> colTipoPaseo;
+
+    @FXML
+    private TableColumn<Paseo, String> colDescuento;
 
     @FXML
     private TableColumn<Paseo, String> colMascota;
@@ -99,6 +117,14 @@ public class PaseosController {
         cmbEstado.setValue("Pendiente");
         dpFecha.setValue(LocalDate.now());
 
+        cmbTipoPaseo.setItems(
+                FXCollections.observableArrayList(
+                        "Individual",
+                        "Grupal"));
+
+        cmbTipoPaseo.setValue("Individual");
+        chkDescuento.setSelected(false);
+
         colId.setCellValueFactory(dato ->
                 new SimpleIntegerProperty(
                         dato.getValue().getIdPaseo()).asObject());
@@ -121,6 +147,15 @@ public class PaseosController {
         colDuracion.setCellValueFactory(dato ->
                 new SimpleIntegerProperty(
                         dato.getValue().getDuracion()).asObject());
+
+        colTipoPaseo.setCellValueFactory(dato ->
+                new SimpleStringProperty(
+                        dato.getValue().getTipoPaseo()));
+
+        colDescuento.setCellValueFactory(dato ->
+                new SimpleStringProperty(
+                        dato.getValue().isDescuento()
+                                ? "10%" : "Sin descuento"));
 
         colPrecio.setCellValueFactory(dato ->
                 new SimpleStringProperty(
@@ -187,6 +222,7 @@ public class PaseosController {
                 || txtHora.getText().isBlank()
                 || txtDuracion.getText().isBlank()
                 || txtPrecio.getText().isBlank()
+                || cmbTipoPaseo.getValue() == null
                 || cmbEstado.getValue() == null) {
 
             mostrarMensaje("Complete todos los campos.");
@@ -225,6 +261,8 @@ public class PaseosController {
 
             paseo.setFechaHora(fechaHora);
             paseo.setDuracion(duracion);
+            paseo.setTipoPaseo(cmbTipoPaseo.getValue());
+            paseo.setDescuento(chkDescuento.isSelected());
             paseo.setPrecio(precio);
             paseo.setEstado(cmbEstado.getValue());
 
@@ -236,6 +274,53 @@ public class PaseosController {
                     "Revise los datos. Use hora HH:mm y valores numéricos.");
 
             return null;
+        }
+    }
+    @FXML
+    private void calcularPrecio() {
+
+        try {
+
+            int duracion = Integer.parseInt(
+                    txtDuracion.getText().trim());
+
+            if (duracion <= 0) {
+                mostrarMensaje(
+                        "La duración debe ser mayor a cero.");
+                return;
+            }
+
+            ServicioPaseo servicio;
+
+            if ("Individual".equals(cmbTipoPaseo.getValue())) {
+
+                servicio = new PaseoIndividual(duracion);
+
+            } else if ("Grupal".equals(cmbTipoPaseo.getValue())) {
+
+                servicio = new PaseoGrupal(duracion);
+
+            } else {
+                mostrarMensaje("Seleccione el tipo de paseo.");
+                return;
+            }
+
+            BigDecimal precio = servicio.calcularPrecio();
+
+            if (chkDescuento.isSelected()) {
+
+                Descontable descuento = new DescuentoPaseo();
+
+                precio = descuento.aplicarDescuento(precio);
+            }
+
+            txtPrecio.setText(
+                    precio.stripTrailingZeros().toPlainString());
+
+        } catch (NumberFormatException e) {
+
+            mostrarMensaje(
+                    "Ingrese una duración válida en minutos.");
         }
     }
 
@@ -367,6 +452,10 @@ public class PaseosController {
         txtDuracion.setText(
                 String.valueOf(paseo.getDuracion()));
 
+        cmbTipoPaseo.setValue(paseo.getTipoPaseo());
+
+        chkDescuento.setSelected(paseo.isDescuento());
+
         txtPrecio.setText(
                 paseo.getPrecio().toPlainString());
 
@@ -386,6 +475,9 @@ public class PaseosController {
         txtHora.clear();
         txtDuracion.clear();
         txtPrecio.clear();
+
+        cmbTipoPaseo.setValue("Individual");
+        chkDescuento.setSelected(false);
 
         cmbEstado.setValue("Pendiente");
     }

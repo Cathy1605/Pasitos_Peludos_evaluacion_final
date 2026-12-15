@@ -1,3 +1,4 @@
+
 package com.example.pasitos_peludos.dao;
 
 import com.example.pasitos_peludos.ConexionBD;
@@ -14,8 +15,8 @@ public class PaseoDAO {
 
         String sql = "INSERT INTO paseos "
                 + "(id_mascota, id_paseador, fecha_hora, "
-                + "duracion, precio, estado) "
-                + "VALUES (?, ?, ?, ?, ?, ?)";
+                + "duracion, tipo_paseo, descuento, precio, estado) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conexion = ConexionBD.conectar();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
@@ -24,8 +25,10 @@ public class PaseoDAO {
             ps.setInt(2, paseo.getIdPaseador());
             ps.setTimestamp(3, Timestamp.valueOf(paseo.getFechaHora()));
             ps.setInt(4, paseo.getDuracion());
-            ps.setBigDecimal(5, paseo.getPrecio());
-            ps.setString(6, paseo.getEstado());
+            ps.setString(5, paseo.getTipoPaseo());
+            ps.setBoolean(6, paseo.isDescuento());
+            ps.setBigDecimal(7, paseo.getPrecio());
+            ps.setString(8, paseo.getEstado());
 
             return ps.executeUpdate() > 0;
 
@@ -54,9 +57,13 @@ public class PaseoDAO {
                 paseo.setIdPaseo(rs.getInt("id_paseo"));
                 paseo.setIdMascota(rs.getInt("id_mascota"));
                 paseo.setIdPaseador(rs.getInt("id_paseador"));
+
                 paseo.setFechaHora(
                         rs.getTimestamp("fecha_hora").toLocalDateTime());
+
                 paseo.setDuracion(rs.getInt("duracion"));
+                paseo.setTipoPaseo(rs.getString("tipo_paseo"));
+                paseo.setDescuento(rs.getBoolean("descuento"));
                 paseo.setPrecio(rs.getBigDecimal("precio"));
                 paseo.setEstado(rs.getString("estado"));
 
@@ -76,7 +83,8 @@ public class PaseoDAO {
 
         String sql = "UPDATE paseos SET id_mascota = ?, "
                 + "id_paseador = ?, fecha_hora = ?, "
-                + "duracion = ?, precio = ?, estado = ? "
+                + "duracion = ?, tipo_paseo = ?, descuento = ?, "
+                + "precio = ?, estado = ? "
                 + "WHERE id_paseo = ?";
 
         try (Connection conexion = ConexionBD.conectar();
@@ -86,9 +94,11 @@ public class PaseoDAO {
             ps.setInt(2, paseo.getIdPaseador());
             ps.setTimestamp(3, Timestamp.valueOf(paseo.getFechaHora()));
             ps.setInt(4, paseo.getDuracion());
-            ps.setBigDecimal(5, paseo.getPrecio());
-            ps.setString(6, paseo.getEstado());
-            ps.setInt(7, paseo.getIdPaseo());
+            ps.setString(5, paseo.getTipoPaseo());
+            ps.setBoolean(6, paseo.isDescuento());
+            ps.setBigDecimal(7, paseo.getPrecio());
+            ps.setString(8, paseo.getEstado());
+            ps.setInt(9, paseo.getIdPaseo());
 
             return ps.executeUpdate() > 0;
 

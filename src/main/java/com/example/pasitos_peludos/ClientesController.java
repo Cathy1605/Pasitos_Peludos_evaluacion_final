@@ -1,3 +1,4 @@
+
 package com.example.pasitos_peludos;
 
 import com.example.pasitos_peludos.dao.ClienteDAO;
@@ -11,11 +12,13 @@ import javafx.stage.Stage;
 
 public class ClientesController {
 
+    // Campos del formulario
     @FXML private TextField txtNombre;
     @FXML private TextField txtTelefono;
     @FXML private TextField txtCorreo;
     @FXML private TextField txtDireccion;
 
+    // Tabla de clientes
     @FXML private TableView<Cliente> tablaClientes;
 
     @FXML private TableColumn<Cliente, Integer> colId;
@@ -26,6 +29,7 @@ public class ClientesController {
 
     private final ClienteDAO clienteDAO = new ClienteDAO();
 
+    // Inicializar interfaz
     @FXML
     public void initialize() {
 
@@ -34,16 +38,20 @@ public class ClientesController {
                         c.getValue().getIdCliente()).asObject());
 
         colNombre.setCellValueFactory(c ->
-                new SimpleStringProperty(c.getValue().getNombre()));
+                new SimpleStringProperty(
+                        c.getValue().getNombre()));
 
         colTelefono.setCellValueFactory(c ->
-                new SimpleStringProperty(c.getValue().getTelefono()));
+                new SimpleStringProperty(
+                        c.getValue().getTelefono()));
 
         colCorreo.setCellValueFactory(c ->
-                new SimpleStringProperty(c.getValue().getCorreo()));
+                new SimpleStringProperty(
+                        c.getValue().getCorreo()));
 
         colDireccion.setCellValueFactory(c ->
-                new SimpleStringProperty(c.getValue().getDireccion()));
+                new SimpleStringProperty(
+                        c.getValue().getDireccion()));
 
         cargarClientes();
 
@@ -52,6 +60,7 @@ public class ClientesController {
                 .addListener((obs, anterior, cliente) -> {
 
                     if (cliente != null) {
+
                         txtNombre.setText(cliente.getNombre());
                         txtTelefono.setText(cliente.getTelefono());
                         txtCorreo.setText(cliente.getCorreo());
@@ -60,25 +69,49 @@ public class ClientesController {
                 });
     }
 
+    // Cargar clientes desde MySQL
     private void cargarClientes() {
+
         tablaClientes.getItems().setAll(clienteDAO.listar());
     }
 
+    // Validar campos del formulario
     private boolean validarCampos() {
 
         if (txtNombre.getText().isBlank()
                 || txtTelefono.getText().isBlank()) {
 
-            mostrarMensaje("Complete el nombre y telefono.");
+            mostrarMensaje("Complete el nombre y teléfono.");
+            return false;
+        }
+
+        // Validar teléfono
+        String telefono = txtTelefono.getText().trim();
+
+        if (!telefono.matches("(\\+56)?[0-9]{9}")) {
+
+            mostrarMensaje("Ingrese un teléfono válido.");
+            return false;
+        }
+
+        // Validar correo electrónico
+        String correo = txtCorreo.getText().trim();
+
+        if (!correo.isEmpty()
+                && !correo.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+
+            mostrarMensaje("Ingrese un correo electrónico válido.");
             return false;
         }
 
         return true;
     }
 
+    // Completar datos del objeto Cliente
     private void completarDatos(Cliente cliente) {
 
         cliente.setNombre(txtNombre.getText().trim());
+
         cliente.setTelefono(txtTelefono.getText().trim());
 
         cliente.setCorreo(
@@ -88,6 +121,7 @@ public class ClientesController {
         cliente.setDireccion(txtDireccion.getText().trim());
     }
 
+    // CREATE: Registrar cliente
     @FXML
     private void registrar() {
 
@@ -103,13 +137,17 @@ public class ClientesController {
 
             cargarClientes();
             limpiar();
-            mostrarMensaje("Cliente registrado correctamente.");
+
+            mostrarMensaje(
+                    "Cliente registrado correctamente.");
 
         } else {
+
             mostrarMensaje("Error al registrar cliente.");
         }
     }
 
+    // UPDATE: Actualizar cliente
     @FXML
     private void actualizar() {
 
@@ -117,6 +155,7 @@ public class ClientesController {
                 .getSelectionModel().getSelectedItem();
 
         if (cliente == null) {
+
             mostrarMensaje("Seleccione un cliente.");
             return;
         }
@@ -135,13 +174,17 @@ public class ClientesController {
 
             cargarClientes();
             limpiar();
-            mostrarMensaje("Cliente actualizado correctamente.");
+
+            mostrarMensaje(
+                    "Cliente actualizado correctamente.");
 
         } else {
+
             mostrarMensaje("Error al actualizar cliente.");
         }
     }
 
+    // DELETE: Eliminar cliente
     @FXML
     private void eliminar() {
 
@@ -149,6 +192,7 @@ public class ClientesController {
                 .getSelectionModel().getSelectedItem();
 
         if (cliente == null) {
+
             mostrarMensaje("Seleccione un cliente.");
             return;
         }
@@ -157,7 +201,10 @@ public class ClientesController {
                 Alert.AlertType.CONFIRMATION);
 
         confirmacion.setTitle("Eliminar cliente");
-        confirmacion.setHeaderText("Confirmar eliminacion");
+
+        confirmacion.setHeaderText(
+                "Confirmar eliminación");
+
         confirmacion.setContentText(
                 "¿Desea eliminar al cliente seleccionado?");
 
@@ -168,9 +215,12 @@ public class ClientesController {
 
                 cargarClientes();
                 limpiar();
-                mostrarMensaje("Cliente eliminado correctamente.");
+
+                mostrarMensaje(
+                        "Cliente eliminado correctamente.");
 
             } else {
+
                 mostrarMensaje(
                         "No se pudo eliminar el cliente. "
                                 + "Puede tener mascotas asociadas.");
@@ -178,6 +228,7 @@ public class ClientesController {
         }
     }
 
+    // Limpiar formulario
     @FXML
     private void limpiar() {
 
@@ -189,6 +240,7 @@ public class ClientesController {
         txtDireccion.clear();
     }
 
+    // Volver al menú principal
     @FXML
     private void volverMenu() {
 
@@ -198,9 +250,11 @@ public class ClientesController {
         ventana.close();
     }
 
+    // Mostrar mensajes al usuario
     private void mostrarMensaje(String mensaje) {
 
-        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        Alert alerta = new Alert(
+                Alert.AlertType.INFORMATION);
 
         alerta.setTitle("Pasitos Peludos");
         alerta.setHeaderText(null);

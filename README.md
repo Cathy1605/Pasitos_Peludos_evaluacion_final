@@ -7,13 +7,6 @@ Pasitos Peludos es una aplicación de escritorio destinada a la gestión de serv
 
 El sistema permite administrar clientes, mascotas, paseadores y reservas de paseos, facilitando la organización de los servicios y automatizando el cálculo de precios y descuentos.
 
-## Información académica
-
-- Estudiante: Catherine Ahumada Delgado
-- Institución: Duoc UC
-- Carrera: Analista Programador
-- Asignatura: Desarrollo Orientado a Objetos
-- Modalidad: Individual
 
 ## Tecnologías utilizadas
 
@@ -113,42 +106,6 @@ de la base de datos.
 - Docker Desktop.
 - Git.
 
-## Instrucciones de ejecución
-
-### 1. Clonar el repositorio
-
-git clone https://github.com/Cathy1605/Pasitos_Peludos_evaluacion_final.git
-
-### 2. Configurar las variables de entorno
-
-Crear un archivo .env en la carpeta principal
-del proyecto con las siguientes variables:
-
-MYSQL_ROOT_PASSWORD=TU_CONTRASENA_ROOT
-
-MYSQL_PASSWORD=TU_CONTRASENA_USUARIO
-
-Reemplazar los valores de ejemplo por contraseñas propias.
-
-### 3. Iniciar la base de datos
-
-Ejecutar en la terminal:
-
-docker compose up -d
-
-### 4. Configurar IntelliJ IDEA
-
-Abrir el proyecto y cargar las dependencias de Maven.
-
-Configurar la variable de entorno MYSQL_PASSWORD
-en la configuración de ejecución de Java.
-
-Debe coincidir con la contraseña del usuario de MySQL.
-
-### 5. Ejecutar la aplicación
-
-Ejecutar la clase principal de JavaFX desde IntelliJ IDEA.
-
 ## Seguridad
 
 - Las contraseñas no se almacenan directamente
@@ -163,14 +120,5 @@ Ejecutar la clase principal de JavaFX desde IntelliJ IDEA.
 El proyecto utiliza Git y GitHub para administrar
 los cambios realizados durante el desarrollo.
 
-## Autora
-
-Catherine Ahumada Delgado
-
-Duoc UC - Analista Programador
-
-2026
-
----
 
 Pasitos Peludos - Amor y confianza en cada paseo.
